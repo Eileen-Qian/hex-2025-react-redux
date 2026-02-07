@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { createTodo, removeTodo } from './slice/todosSlice';
+
+// 1. 匯入 dispatch
+// 2. 剛剛建立的 actions 匯入
 
 const initState = {
   id: '',
@@ -18,15 +22,15 @@ function TodoList() {
   })
 
   const [newTodoText, setNewTodoText] = useState(''); 
-  const [editState, setEditState] = useState(initState)
+  const [editState, setEditState] = useState(initState);
+  const dispatch = useDispatch()
 
   function addTodo() {
-    // const newTodo = {
-    //   id: todos.length + 1,
-    //   text: newTodoText,
-    // };
-    // setTodos([...todos, newTodo]);
-    // setNewTodoText('');
+    dispatch(createTodo({
+      id: new Date().getTime(),
+      text: newTodoText
+    }))
+    setNewTodoText('');
   }
 
   const editTodo = (e) => {
@@ -48,10 +52,7 @@ function TodoList() {
   }
 
   const deleteTodo = (id) => {
-    // const index = todos.findIndex((todo) => todo.id === id);
-    // const newTodo = [...todos];
-    // newTodo.splice(index, 1);
-    // setTodos(newTodo);
+    dispatch(removeTodo(id))
   }
 
   return (
